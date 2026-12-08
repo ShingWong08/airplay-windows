@@ -1,0 +1,13 @@
+# Build output, for the receiver and for tools/mirrortest. The exe writes its logs and
+# settings.ini next to itself, so they stay in here too.
+target/
+
+# Editors and Windows
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+Desktop.ini
+
+# Claude Code's per-machine settings
+.claude/settings.local.json

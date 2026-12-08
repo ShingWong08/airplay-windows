@@ -1,0 +1,9 @@
+[package]
+name = "fairplay"
+version = "0.13.0"
+edition = "2024"
+license = "LGPL-3.0-or-later"
+description = "FairPlay key unwrap for AirPlay, copied from the shairplay crate 0.13.0"
+publish = false
+
+[dependencies]

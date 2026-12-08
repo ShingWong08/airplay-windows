@@ -1,0 +1,21 @@
+[package]
+name = "mirrortest"
+version = "0.2.0"
+edition = "2024"
+publish = false
+license = "MIT"
+description = "Plays an MP4 through airplay-windows' mirror path as if an iPad sent it."
+
+# Its own workspace: the receiver's `cargo test --workspace` does not build it, since it
+# needs an MP4 to run.
+[workspace]
+
+[dependencies]
+airplay-windows = { path = "../.." }
+ctr = "0.10.1"
+windows = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Media_MediaFoundation",
+    "Win32_System_Com",
+    "Win32_UI_WindowsAndMessaging",
+] }

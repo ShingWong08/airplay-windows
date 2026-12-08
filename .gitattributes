@@ -1,0 +1,6 @@
+# Text files are stored and checked out with LF, as they were written.
+* text=auto eol=lf
+
+# FairPlay's tables: a few are short enough to pass for text, and converting a line end
+# would corrupt them.
+*.bin binary

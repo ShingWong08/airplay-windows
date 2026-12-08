@@ -15,6 +15,8 @@ every design decision and the measurements.
   comes from `BCryptGenRandom` instead of `getrandom`.
 - `cargo build --release`, `cargo test --workspace`, `cargo clippy --workspace --all-targets`,
   `cargo fmt --all`.
+- `Cleanup.ps1` deletes both target folders (exe and logs included) and editor leftovers;
+  `-DryRun` lists them. Keep it ASCII: Windows PowerShell 5.1 misreads a BOM-less file.
 - `fairplay/` is third-party code (shairplay 0.13.0, LGPL-3.0-or-later), changed only in module
   paths, error type and `decrypt` visibility. Do not restyle it.
 

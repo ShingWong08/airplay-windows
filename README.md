@@ -205,9 +205,17 @@ needs MinGW's assembler. For the same reason, no dependency may pull in `windows
 
 Stop the receiver before rebuilding: Windows locks a running exe.
 
-`Cleanup.bat` deletes the build caches (over 1 GB after a few builds) and keeps the built
-exe, its `settings.ini` and its `logs` folder; `Cleanup.bat /all` deletes the `target`
-folders completely.
+`Cleanup.ps1` deletes everything a build or an editor left behind: both `target` folders
+(over 1 GB after a few builds, the exe and its logs included) and leftovers such as
+`*.rs.bk`, `*.orig` and `Thumbs.db`. Add `-DryRun` to see what it would delete first.
+
+```powershell
+.\Cleanup.ps1 -DryRun
+.\Cleanup.ps1
+```
+
+If Windows refuses to run scripts (for example in a downloaded ZIP), use
+`powershell -ExecutionPolicy Bypass -File .\Cleanup.ps1`.
 
 ## How it works
 

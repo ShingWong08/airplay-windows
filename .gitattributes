@@ -1,7 +1,8 @@
 # Text files are stored and checked out with LF, as they were written.
 * text=auto eol=lf
 
-# cmd.exe misreads labels and goto in batch files with LF line ends.
+# Windows scripts keep Windows line ends; cmd.exe misreads batch files without them.
+*.ps1 text eol=crlf
 *.bat text eol=crlf
 
 # FairPlay's tables: a few are short enough to pass for text, and converting a line end

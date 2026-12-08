@@ -205,6 +205,10 @@ needs MinGW's assembler. For the same reason, no dependency may pull in `windows
 
 Stop the receiver before rebuilding: Windows locks a running exe.
 
+`Cleanup.bat` deletes the build caches (over 1 GB after a few builds) and keeps the built
+exe, its `settings.ini` and its `logs` folder; `Cleanup.bat /all` deletes the `target`
+folders completely.
+
 ## How it works
 
 The receiver presents itself as an Apple TV 3. The iPad exchanges keys through FairPlay

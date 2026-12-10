@@ -198,6 +198,10 @@ cargo build --release
 | `cargo fmt --all` | Formats |
 | `cd tools\mirrortest; cargo build --release` | Builds the test tool, which plays an MP4 through the real mirror path as if an iPad sent it ([details](SKILLS.md#test-tool-mirrortest)) |
 
+`.\start.ps1` runs the same commands from a menu (run, build, test, clippy, fmt, mirrortest,
+and doctor to check the setup) and finds cargo in `.cargo\bin` without the PATH line. Its
+commands, options and colours are the `$Settings` block at the top of the file.
+
 The `windows` crate stays at 0.59, and `Cargo.lock` keeps `windows-result` 0.3.0 and
 `windows-strings` 0.3.0: later releases link through raw-dylib, which on the GNU toolchain
 needs MinGW's assembler. For the same reason, no dependency may pull in `windows-link`
@@ -207,15 +211,16 @@ Stop the receiver before rebuilding: Windows locks a running exe.
 
 `Cleanup.ps1` deletes everything a build or an editor left behind: both `target` folders
 (over 1 GB after a few builds, the exe and its logs included) and leftovers such as
-`*.rs.bk`, `*.orig` and `Thumbs.db`. Add `-DryRun` to see what it would delete first.
+`*.rs.bk`, `*.orig` and `Thumbs.db`. On its own it opens a tick list; `-DryRun` lists what
+it would delete, and `-Yes` deletes without asking.
 
 ```powershell
 .\Cleanup.ps1 -DryRun
-.\Cleanup.ps1
+.\Cleanup.ps1 -Yes
 ```
 
 If Windows refuses to run scripts (for example in a downloaded ZIP), use
-`powershell -ExecutionPolicy Bypass -File .\Cleanup.ps1`.
+`powershell -ExecutionPolicy Bypass -File .\Cleanup.ps1` (or `.\start.ps1`).
 
 ## How it works
 

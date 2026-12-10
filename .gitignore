@@ -2,6 +2,9 @@
 # settings.ini next to itself, so they stay in here too.
 target/
 
+# start.ps1 and Cleanup.ps1 write their own logs here
+logs/
+
 # Editors and Windows
 .vscode/
 .idea/
